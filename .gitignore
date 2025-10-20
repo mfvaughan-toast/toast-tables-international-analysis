@@ -1,0 +1,47 @@
+# Toast Tables International Analysis - Git Ignore
+
+# Query output files
+*.csv
+*.xlsx
+*.xls
+
+# Snowflake credentials
+*.json
+*credentials*
+*config*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+.~*
+
+# Local environment files
+.env
+.env.local
+
