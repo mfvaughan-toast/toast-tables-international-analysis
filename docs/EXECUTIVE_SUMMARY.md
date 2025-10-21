@@ -96,6 +96,29 @@ Your query has sophisticated fallback logic to match calls to opportunities by a
 
 ---
 
+## 🎯 **Net Customer Growth: "Attach Net of Churn"**
+
+**⚠️ CRITICAL UPDATE:** While churn rates appear high, **international markets are GROWING net customers!**
+
+| Market | Won | Churned | **Net Growth** | Net Rate |
+|--------|-----|---------|----------------|----------|
+| 🇨🇦 **Canada** | 199 | 107 | **+92** | **+46.2%** ✅ |
+| 🇬🇧 **UK** | 66 | 46 | **+20** | **+30.3%** ✅ |
+| 🇮🇪 **Ireland** | 3 | 4 | **-1** | **-33.3%** ⚠️ |
+| 🇺🇸 **US** | 1,163 | 3,640 | **-2,477** | **-213.0%** 🚨 |
+
+**Key Insight:** Despite 54-70% churn rates, **international GROWS by +111 net customers (+41.4%)** while US collapses by -2,477 (-213%)!
+
+**What This Means:**
+- ✅ **International has product-market fit** - winning faster than churning
+- ⚠️ **Churn is a growth accelerator problem**, not a product failure
+- 🎯 **Fixing churn would 2-3x growth** (CA could go +92 → +199, UK could go +20 → +66)
+- 🚨 **US is in full crisis** - losing 3.1 customers for every 1 won
+
+**📊 See [NET_CUSTOMER_GROWTH_ANALYSIS.md](NET_CUSTOMER_GROWTH_ANALYSIS.md) for complete analysis, visualizations, and strategic implications.**
+
+---
+
 ## ⚠️ **The Upsell Problem**
 
 ### Canada: 47 Lost Upsell Deals (Out of 190)

@@ -1067,9 +1067,32 @@ Our competitive analysis (lines 339-837) identified critical gaps based on PM kn
 
 ## ⚠️ Churn & Downsell Analysis
 
-### Context: Tables Has a Retention Problem
+### 🎯 NET CUSTOMER GROWTH: "Attach Net of Churn"
 
-While win rates are strong (87.5% international), **Tables suffers from significant churn**. For every Tables deal won, there are multiple downsells/cancellations - suggesting a retention problem, not just a sales problem.
+**⚠️ CRITICAL UPDATE:** While churn rates appear alarming, **net customer growth tells a different story!**
+
+| Market | New Customers Won | Customers Churned | **Net Growth** | Net Growth Rate |
+|--------|------------------|-------------------|----------------|----------------|
+| 🇨🇦 **Canada** | 199 | 107 | **+92** | **+46.2%** ✅ |
+| 🇬🇧 **UK** | 66 | 46 | **+20** | **+30.3%** ✅ |
+| 🇮🇪 **Ireland** | 3 | 4 | **-1** | **-33.3%** ⚠️ |
+| 🇺🇸 **US** | 1,163 | 3,640 | **-2,477** | **-213.0%** 🚨 |
+
+**Key Insight:** Despite high churn rates (54-70%), **international markets are GROWING net customers by 41.4%** while US collapses at -213%!
+
+**What This Means:**
+- ✅ **International has product-market fit** - winning faster than churning
+- ⚠️ **Churn is a growth accelerator problem**, not a product failure
+- 🎯 **Fixing churn would 2-3x net growth** (CA: +92 → +199, UK: +20 → +66)
+- 🚨 **US is in crisis mode** - losing 3 customers for every 1 won
+
+**📊 See [NET_CUSTOMER_GROWTH_ANALYSIS.md](NET_CUSTOMER_GROWTH_ANALYSIS.md) for complete breakdown, visualizations, and strategic implications.**
+
+---
+
+### Context: Tables Has a Retention Problem (But It's Not Fatal for International)
+
+While win rates are strong (87.5% international), **Tables suffers from significant churn**. However, the net customer growth analysis reveals that international markets are still growing despite this churn.
 
 ---
 

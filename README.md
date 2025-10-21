@@ -69,6 +69,7 @@
 3. **[SQL Queries](queries/)** - All queries used for analysis
 
 ### Deep Dives
+- **[Net Customer Growth Analysis](docs/NET_CUSTOMER_GROWTH_ANALYSIS.md)** - **NEW!** Attach rate net of churn - are we actually growing? (**Spoiler:** Yes! +111 net intl customers vs -2,477 US)
 - **[Growth Sales Analysis](docs/COMPREHENSIVE_ANALYSIS.md#growth-sales-team-analysis)** - Upsell specialist team performance
 - **[Churn Analysis](docs/COMPREHENSIVE_ANALYSIS.md#churn--downsell-analysis)** - Why Tables loses customers despite strong sales
 - **[Customer Voice Analysis](docs/COMPREHENSIVE_ANALYSIS.md#customer-voice-product-gap-analysis-from-keywords)** - Product gap frequency analysis from Chorus keywords (**⚠️ Keyword-only, see limitations**)
