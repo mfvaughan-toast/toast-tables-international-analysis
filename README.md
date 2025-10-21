@@ -71,6 +71,7 @@
 ### Deep Dives
 - **[Growth Sales Analysis](docs/COMPREHENSIVE_ANALYSIS.md#growth-sales-team-analysis)** - Upsell specialist team performance
 - **[Churn Analysis](docs/COMPREHENSIVE_ANALYSIS.md#churn--downsell-analysis)** - Why Tables loses customers despite strong sales
+- **[Customer Voice Analysis](docs/COMPREHENSIVE_ANALYSIS.md#customer-voice-product-gap-analysis-from-keywords)** - Product gap frequency analysis from Chorus keywords (**⚠️ Keyword-only, see limitations**)
 - **[Methodology](docs/COMPREHENSIVE_ANALYSIS.md#methodology-documentation)** - How this analysis was conducted
 
 ---

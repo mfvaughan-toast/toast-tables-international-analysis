@@ -269,6 +269,35 @@ cd queries
 
 6. **Want UK vs Canada Upsell playbook comparison?** Might explain the 7.9pp gap
 
+7. **Should we run full transcript product gap analysis?** We completed keyword-only analysis (15 deals mention Marketing/Email, 9 mention Cancellation Fees), but this is insufficient without full transcript context. Full analysis would require manual Chorus transcript export (~1-2 person-days) to apply validated methodology and extract customer quotes for roadmap prioritization.
+
+---
+
+## 📝 **Additional Capabilities**
+
+This analysis includes **keyword-based product gap analysis** from Chorus data:
+
+### What We Completed:
+- ✅ Analyzed 829 Chorus calls across 140 opportunities (lost deals + churned customers)
+- ✅ Keyword frequency analysis for US PM's 5 validated categories + international-specific gaps
+- ✅ **Marketing & Email**: 15 deals (10.7%) - CA: 14, IE: 1
+- ✅ **Cancellation Fees**: 9 deals (6.4%) - CA: 6, GB: 3
+- ✅ **Competitors Mentioned**: 5 deals (3.6%) - appears only in lost deals
+
+### ⚠️ CRITICAL LIMITATION:
+- **Keywords only** - no full transcript text available in Snowflake
+- **Cannot distinguish** customer complaints from rep explanations
+- **No customer quotes** - can't extract context
+- **Requires manual validation** by listening to actual Chorus calls
+
+### To Get Full Validated Analysis (Like US PM's Approach):
+- Export full transcripts from Chorus UI (~1-2 person-days manual effort)
+- Run full transcript analysis with context extraction
+- Manually validate customer voice vs rep pitch
+- Extract real customer quotes for product prioritization
+
+**See `analysis/KEYWORD_ANALYSIS_REPORT.md` for full results.**
+
 ---
 
 **Contact:** Toast Tables Product Team for questions or follow-up analysis

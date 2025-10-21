@@ -837,6 +837,234 @@ While sales win rates are strong (87.5%), **Tables faces significant feature gap
 
 ---
 
+
+## 🎤 Customer Voice: Product Gap Analysis from Keywords
+
+### ⚠️ CRITICAL LIMITATIONS - READ FIRST
+
+**This analysis uses KEYWORDS_IN_CALL only, NOT full transcripts** because Snowflake doesn't store transcript text.
+
+#### What This Analysis CAN Do:
+- ✅ Show topic frequency (how often keywords mentioned)
+- ✅ Identify patterns across countries/deal types  
+- ✅ Provide directional insights
+
+#### What This Analysis CANNOT Do (vs PM's Full Methodology):
+- ❌ **Distinguish customer complaints from rep pitches** (CRITICAL)
+- ❌ **Extract customer quotes** (no context available)
+- ❌ **Validate legitimacy** (can't read surrounding text)
+- ❌ **Provide strategic insights** without manual validation
+
+**⚠️ These results require manual validation by listening to actual Chorus calls to determine if mentions are customer complaints or rep explanations.**
+
+---
+
+### Analysis Dataset
+
+**Data Sources (Last 12 Months):**
+- **Lost Deals**: 378 Chorus calls across 72 opportunities
+- **Churned Customers**: 451 Chorus calls across 68 opportunities  
+- **Total**: 829 calls across 140 unique opportunities
+
+**Geographic Distribution:**
+- 🇨🇦 Canada: 744 calls (90%)
+- 🇬🇧 UK: 81 calls (10%)
+- 🇮🇪 Ireland: 4 calls (<1%)
+
+---
+
+### Key Findings (Keyword Frequency Only)
+
+#### US PM's 5 Validated Categories
+
+| Category | Opportunities Mentioning | % of Total | Primary Countries |
+|----------|-------------------------|------------|-------------------|
+| **Deposits** | 0 | 0.0% | - |
+| **Prepayments** | 0 | 0.0% | - |
+| **Card on File** | 0 | 0.0% | - |
+| **Marketing & Email** | 15 | 10.7% | CA (14), IE (1) |
+| **Guest Import** | 0 | 0.0% | - |
+
+**⚠️ Interpretation:**
+- Marketing/Email is the ONLY category from validated US analysis mentioned in keywords
+- Zero mentions of Deposits/Prepayments/Card on File doesn't mean they're not discussed - just not captured in Chorus keyword tracking
+- Keywords may use different terminology (e.g., "reservation payments" instead of "deposits")
+- US PM's transcript analysis found 40+ deposit mentions in full transcripts, but few in keywords
+
+#### International-Specific Keywords
+
+| Category | Opportunities Mentioning | % of Total | Split |
+|----------|-------------------------|------------|-------|
+| **Cancellation Fees** | 9 | 6.4% | CA: 6, GB: 3 |
+| **Competitors** (OpenTable, Resy, etc.) | 5 | 3.6% | CA: 3, GB: 2 |
+| **GDPR & Privacy** | 0 | 0.0% | - |
+| **SMS & Communication** | 0 | 0.0% | - |
+| **Payment Integration** (Adyen, Stripe) | 0 | 0.0% | - |
+
+---
+
+### Pattern Analysis
+
+#### By Deal Type
+
+**Marketing & Email (15 deals):**
+- Lost Deals: 11 (73%)
+- Churned Customers: 4 (27%)
+
+**Cancellation Fees (9 deals):**
+- Lost Deals: 5 (56%)
+- Churned Customers: 4 (44%)
+
+**Competitors Mentioned (5 deals):**
+- Lost Deals: 5 (100%)
+- Churned Customers: 0 (0%)
+
+**Insight:** Competitor mentions appear exclusively in lost deals, suggesting they may be a factor in losses. However, this requires validation by listening to actual calls.
+
+---
+
+### Why Keyword Analysis is Insufficient
+
+**Example of what we're missing:**
+
+| What We See (Keywords Only) | What It Could Mean |
+|-------------|-------------------|
+| "Marketing" mentioned | Could be rep explaining features OR customer complaining about gaps |
+| "Cancellation fee" mentioned | Could be customer asking for it OR rep saying we don't have it |
+| No "deposit" mentions | Could mean: (a) not discussed, (b) discussed with different terms, (c) not tracked by Chorus |
+
+**Comparison to US PM's Analysis:**
+- US analysis found 40+ deals mentioned deposits in **full transcripts** 
+- But only a few used the exact word "deposit" in **keywords**
+- Full transcript analysis revealed context: "we need deposits", "do you have deposits?"
+- Keyword analysis alone would have missed this critical gap
+
+**This is why the US PM's methodology requires full transcripts + manual validation.**
+
+---
+
+### How to Get Full Analysis (Dan's Validated Methodology)
+
+**To achieve the same rigor as the US analysis, you would need:**
+
+**Step 1: Export Full Transcripts from Chorus UI** (manual process, ~4-8 hours)
+- Identify the 140 opportunities from this keyword analysis
+- Open each opportunity in Chorus web interface
+- Download full transcript text for each call
+- Combine into single dataset
+
+**Step 2: Run Full Transcript Analysis** (~30 minutes)
+- Use `analysis/analyze_transcripts.py` script (already built)
+- Extracts 200-character context windows around each keyword
+- Applies filtering logic (customer voice vs rep pitch)
+- Outputs structured JSON + Markdown report
+
+**Step 3: Manual Validation** (~2-4 hours)
+- Review sample quotes for each category
+- Listen to Chorus calls for ambiguous cases
+- Confirm customer complaints vs rep explanations
+- Remove false positives
+
+**Step 4: Document Findings** (~1-2 hours)
+- Update this document with validated results
+- Include actual customer quotes
+- Provide evidence for product prioritization
+
+**Total estimated effort:** 1-2 person-days with Chorus UI access
+
+**Deliverables:**
+- Quantified product gaps (% of lost deals mentioning each)
+- Customer quotes for roadmap justification
+- Ranked priority list by frequency + impact
+- Regional differences (CA vs UK vs IE)
+
+---
+
+### Framework & Tools Already Built
+
+**What's Ready to Use:**
+- ✅ Snowflake queries updated (keyword-based, since transcripts not in DB)
+- ✅ Python analysis script with US PM's validated methodology
+- ✅ Complete methodology documentation (see `docs/TRANSCRIPT_ANALYSIS_METHODOLOGY.md`)
+- ✅ Keyword analysis baseline (this section)
+
+**What's Missing:**
+- ❌ Full transcript text (requires manual Chorus UI export)
+- ❌ Manual validation time investment
+- ❌ Chorus API integration (future enhancement)
+
+**See `analysis/README.md` for step-by-step instructions.**
+
+---
+
+### Comparison to Known Product Gaps
+
+Our competitive analysis (lines 339-837) identified critical gaps based on PM knowledge and competitor research. Here's how the keyword analysis aligns:
+
+| Known Gap | Keyword Analysis Result | Validation Status |
+|-----------|------------------------|-------------------|
+| **Guest marketing opt-in** | ✅ 15 deals (10.7%) | Partially validated - requires transcript review |
+| **Cancellation fees** | ✅ 9 deals (6.4%) | Partially validated - requires transcript review |
+| **Guest list import** | ❌ 0 deals | NOT in keywords - but may be discussed with different terms |
+| **SMS limitations** | ❌ 0 deals | NOT in keywords - requires transcript review |
+| **Payment integration** | ❌ 0 deals | NOT in keywords - or not a vocal customer complaint |
+| **GDPR compliance** | ❌ 0 deals | NOT in keywords - surprising given UK market |
+
+**Key Insight:** Only 2 of 6 known gaps appear in keyword data, suggesting:
+1. Keyword tracking is incomplete
+2. Customers use different terminology than our gap labels
+3. Full transcript analysis would uncover significantly more
+
+---
+
+### Limitations & Disclaimers
+
+1. **Keyword Tracking Incomplete** - Chorus doesn't capture all discussion topics in KEYWORDS_IN_CALL field
+2. **No Context** - Can't determine speaker intent without full transcript text
+3. **Terminology Variations** - Customers may use different words than our predefined keyword list
+4. **Manual Validation Required** - ALL findings need verification by listening to actual calls
+5. **Limited Time Period** - Only last 12 months of Chorus data
+6. **Snowflake Constraint** - Transcript text not stored in data warehouse; requires Chorus UI/API
+7. **Rep vs Customer** - Can't distinguish who's speaking without full transcript
+
+---
+
+### Strategic Value (If Full Analysis Were Completed)
+
+**Based on US PM's experience, a complete transcript analysis would provide:**
+
+1. **Product Prioritization**
+   - Quantified demand: "35% of lost UK deals mentioned marketing opt-in"
+   - Real customer quotes: "We're switching back to OpenTable because..."
+   - ROI calculation: "Feature X could save 25 deals/year = $X revenue"
+
+2. **Regional Roadmap**
+   - UK-specific gaps vs CA-specific gaps
+   - Prioritize by market revenue opportunity
+   - Tailor product messaging by geography
+
+3. **Retention Strategy**
+   - Identify churn triggers with evidence
+   - Target churned customers after gap is fixed
+   - "We just shipped guest import - let's win them back"
+
+4. **Sales Enablement**
+   - Arm reps with workarounds for top gaps
+   - Create battle cards: "When customer asks about deposits..."
+   - Competitive positioning based on actual lost deal reasons
+
+5. **Engineering Conviction**
+   - Move decisions from opinions → data
+   - Answer "How many customers need this?" with numbers
+   - Justify resource allocation with customer voice
+
+---
+
+**📝 Note:** This section contains keyword frequency analysis only, which is insufficient for strategic decision-making. Full transcript analysis per US PM's methodology is recommended for high-confidence insights. See `analysis/KEYWORD_ANALYSIS_REPORT.md` for detailed results and `analysis/README.md` for instructions to run complete analysis.
+
+---
+
+
 ## ⚠️ Churn & Downsell Analysis
 
 ### Context: Tables Has a Retention Problem
